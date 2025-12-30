@@ -5,11 +5,13 @@ from app.models import models
 from app.core.database import get_db
 from app.core.dependencies import get_current_user
 from app.models.models import User
+from app.core.rate_limiter import rate_limiter
+
 
 router = APIRouter()  # ✅ must be before using @router
 
 
-@router.post("/expenses/", status_code=status.HTTP_201_CREATED)
+@router.post("/expenses/", status_code=status.HTTP_201_CREATED,dependencies=[Depends(rate_limiter)])
 def create_expense(
     expense: expense_schema.ExpenseCreate,
     db: Session = Depends(get_db),

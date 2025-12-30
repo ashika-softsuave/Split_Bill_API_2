@@ -8,6 +8,8 @@ from app.schemas import balance as balance_schema
 from app.models import models
 from app.core.database import get_db
 from app.core.dependencies import get_current_user
+from app.core.rate_limiter import rate_limiter
+
 
 
 router = APIRouter()
@@ -18,7 +20,7 @@ router = APIRouter()
 #     balance = db.query(models.Balance).filter(models.Balance.user_id == user_id).all()
 #     return balance
 
-@router.get("/balance/{user_id}")
+@router.get("/balance/{user_id}", dependencies=[Depends(rate_limiter)])
 def get_balance(
     user_id: int,
     db: Session = Depends(get_db),
