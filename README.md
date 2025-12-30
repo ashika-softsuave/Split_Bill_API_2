@@ -143,5 +143,3 @@ The application ensures the following:
 - **Performance Optimization**: Add caching for large datasets.
 - **Testing**: Unit and integration tests can be added for better reliability. -->
 
-## License
-This project is licensed under the MIT License.
